@@ -1,10 +1,9 @@
 <a id="top"></a>
 
-<p align="center">
-  <img src="assets/readme-banner-PLACEHOLDER.png" alt="UOR Foundation provisional banner used by The Foundry; placeholder not approved" width="100%">
-</p>
-
-<p align="center"><em>Temporary UOR Foundation placeholder artwork; no Foundry-specific brand approval implied.</em></p>
+<picture>
+  <source srcset="assets/readme-banner.webp" type="image/webp">
+  <img src="assets/readme-banner.png" alt="The Foundry — UOR Foundation" width="100%">
+</picture>
 
 <p align="center">
   <a href="VERIFICATION.md"><img src="https://img.shields.io/badge/policy-verification%20required-718096" alt="Verification policy"></a>
@@ -35,6 +34,10 @@ intentionally contains **no** UI frameworks or outer-loop orchestrators; those
 concerns live in the parent Phase Mirror workspace. Any non-mathematical
 deployments, UI code, or orchestrators should be pushed up to the workspace
 root.
+
+**Start here:** To understand the Foundation model and how its claims are evaluated, read the [verification policy](VERIFICATION.md), then the [governance and evidence rules](docs/GOVERNANCE.md) and [architecture decision index](docs/adr/README.md). The first useful outcome is to identify the verification required for a proposed change and the evidence associated with its architecture decision. For implementation details, inspect the [current Rust manifest](Cargo.toml), [Lean project](lakefile.lean), and [acceptance recipes](Justfile).
+
+**Evidence boundary:** The technical narrative below retains the earlier Multiplicity workspace descriptions and reported test results for provenance. They are not newly reproduced at this repository revision. In particular, the current root Rust manifest identifies the Founder OS Sovereign MCP Server; historical workspace paths, member counts, toolchain details and reported passes should not be assumed to describe the current checkout without reconciliation. The current committed manifests and verification policy take precedence. No fresh product qualification or release claim is made here.
 
 ## Verification Policy
 
