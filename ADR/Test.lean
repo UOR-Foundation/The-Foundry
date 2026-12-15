@@ -569,6 +569,23 @@ def main : IO Unit := do
   IO.println "-----------------------------------"
   for adr in unifiedADRList do
     IO.println (adrToMarkdown adr)
-  exportADRSet unifiedRegistry (System.FilePath.mk "docs" / "adr" / "accepted")
+  -- Exercise the real exporter in two disposable directories, never in the
+  -- authoritative documentation tree. The explicit adrExport command is
+  -- still available for separately authorized publication.
+  IO.FS.withTempDir fun tmp => do
+    for runName in ["first", "second"] do
+      let output := tmp / runName / "accepted"
+      exportADRSet unifiedRegistry output
+      let checkFile (path : System.FilePath) (expected : String) : IO Unit := do
+        let actual ← IO.FS.readFile path
+        unless actual == expected do
+          throw (IO.userError s!"ADR export mismatch: {path}")
+      checkFile (output / "README.md") (registryIndexMarkdown unifiedRegistry)
+      checkFile (tmp / runName / "registry.json") (registryToJSON unifiedRegistry)
+      for adr in unifiedADRList do
+        checkFile (output / s!"{adr.id}.md") (adrToMarkdown adr)
+        checkFile (output / s!"{adr.id}.html") (adrToHTML adr)
+        checkFile (output / s!"{adr.id}.json") (adrToJSON adr)
+    IO.println "ADR export verified twice in isolated temporary directories."
   IO.println "-----------------------------------"
   IO.println "All proofs checked and tests passed successfully."
