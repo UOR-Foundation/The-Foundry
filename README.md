@@ -45,9 +45,13 @@ The declared acceptance policy is [VERIFICATION.md](VERIFICATION.md) and
 [`just vv`](Justfile), including the Rust and Lean checks. The current
 [template contract](template-contract.json) requires `prismpm.lock`,
 `template.lock` and `.github/workflows/bootstrap.yml`; those three paths are
-absent at the inspected source revision (`f654ee4c`, 14 December 2026).
+absent at the inspected source revision (`faaff8b4`, 15 December 2026).
 The [devcontainer configuration](.devcontainer/devcontainer.json) is a release
 binding placeholder. Full acceptance is therefore not established here.
+The first step of `just vv` also needs a workspace repair. The root
+[Cargo manifest](Cargo.toml) omits [xtask](xtask/Cargo.toml) from the
+workspace and lacks its inherited `repo-model` dependency.
+
 Direct Cargo and Lake checks are slices of the declared gate, not a substitute
 for the missing SDK binding or a waiver of full acceptance.
 
