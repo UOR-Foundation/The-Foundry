@@ -28,10 +28,19 @@ checks, create an approval, or establish a new mandatory tool dependency.
 
 ## Open verification reconciliation
 
-Source inspection at `7a9de53c` (14 December 2026) found that the
+Source inspection at `faaff8b4` (15 December 2026) found that the
 [template contract](template-contract.json) names three missing paths:
 `prismpm.lock`, `template.lock` and `.github/workflows/bootstrap.yml`.
 The [devcontainer](.devcontainer/devcontainer.json) is a binding placeholder.
+
+The [Justfile](Justfile) starts `just vv` with `template-check`. Its first
+command, `cargo run -q -p xtask -- check-model`, selects a package outside
+the declared [root workspace](Cargo.toml). The [xtask manifest](xtask/Cargo.toml)
+also inherits `repo-model`, which the workspace does not define. Restoring
+the lock files alone cannot resolve package selection. Verify workspace
+membership and dependency resolution with `cargo metadata --locked --format-version 1`
+before running the complete `just vv` gate.
+
 The agent instructions also name absent claim/ledger files and a missing
 Sedona Spine CI workflow. Actual full-gate execution and effective provider
 enforcement are not established by this document. The existing contract and
