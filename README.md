@@ -16,10 +16,11 @@
 
 [Verification policy](#verification-policy) · [Governance and evidence](#governance--evidence-posture) · [Repository layout](#repository-layout) · [Architecture decisions](#architecture-decision-records) · [Rust workspace](#rust-workspace) · [Build and test](#building--testing) · [License](#license)
 
-A non-profit dedicated to the democratization of technology. The model is defined and validated against
-explicitly adopted standards; its outputs are the views, artifacts, and
-deployed services describing how the Foundation is implemented, governed,
-operated, sustained, and improved.
+The Foundry brings together the Founder OS Sovereign MCP Server, Lean proofs
+and the records behind the Foundation’s architecture decisions. The root
+[Rust library](src/lib.rs) exposes policy, cryptography, tools and Universal
+Closure Calculator modules. The [Lean project](lakefile.lean) defines the
+formal libraries and the ADR test driver.
 
 > **Identity / provenance.** This repository is the **Universal Closure
 > Calculator** (UCC) / UOR Foundry monorepo. Licensing entities: **UOR
@@ -28,16 +29,15 @@ operated, sustained, and improved.
 > PhaseMirror (`PhaseMirror/UOR`). The Riemann Hypothesis remains a
 > **conjecture**; no component in this repository constitutes a proof of it.
 
-This directory is a **bounded sub-module** restricted to formal proofs,
-mathematically-bound Rust verification engines, and core cryptography. It
-intentionally contains **no** UI frameworks or outer-loop orchestrators; those
-concerns live in the parent Phase Mirror workspace. Any non-mathematical
-deployments, UI code, or orchestrators should be pushed up to the workspace
-root.
+## Start here
 
-**Start here:** To understand the Foundation model and how its claims are evaluated, read the [verification policy](VERIFICATION.md), then the [governance and evidence rules](docs/GOVERNANCE.md) and [architecture decision index](docs/adr/README.md). The first useful outcome is to identify the verification required for a proposed change and the evidence associated with its architecture decision. For implementation details, inspect the [current Rust manifest](Cargo.toml), [Lean project](lakefile.lean), and [acceptance recipes](Justfile).
+1. Choose a decision in the [ADR index](docs/adr/README.md) and identify the claim it makes.
+2. Check the [evidence rules](docs/GOVERNANCE.md) and [verification policy](VERIFICATION.md) to see what would establish that claim.
+3. Compare the [Rust manifest](Cargo.toml), [Lean project](lakefile.lean) and [acceptance recipes](Justfile) with the evidence recorded for that decision.
 
-**Evidence boundary:** The technical narrative below retains the earlier Multiplicity workspace descriptions and reported test results for provenance. They are not newly reproduced at this repository revision. In particular, the current root Rust manifest identifies the Founder OS Sovereign MCP Server; historical workspace paths, member counts, toolchain details and reported passes should not be assumed to describe the current checkout without reconciliation. The current committed manifests and verification policy take precedence. No fresh product qualification or release claim is made here.
+The historical Multiplicity sections below preserve earlier build reports.
+Use the current manifests for package names and workspace membership. The
+reported passes apply only to the revisions that produced them.
 
 ## Verification Policy
 
