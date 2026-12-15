@@ -41,18 +41,28 @@ root.
 
 ## Verification Policy
 
-Universal verification policy is enforced through `VERIFICATION.md` and the
-`just vv` acceptance gate in `Justfile`
-(`template-check fmt-check model lint test features bdd deny`). The gate
-requires `prismpm` and `just`; when those tools are unavailable, the direct
-`cargo` / `lake` commands in [Building & Testing](#building--testing) are the
-working checks.
+The declared acceptance policy is [VERIFICATION.md](VERIFICATION.md) and
+[`just vv`](Justfile), including the Rust and Lean checks. The current
+[template contract](template-contract.json) requires `prismpm.lock`,
+`template.lock` and `.github/workflows/bootstrap.yml`; those three paths are
+absent at the inspected source revision (`f654ee4c`, 14 December 2026).
+The [devcontainer configuration](.devcontainer/devcontainer.json) is a release
+binding placeholder. Full acceptance is therefore not established here.
+Direct Cargo and Lake checks are slices of the declared gate, not a substitute
+for the missing SDK binding or a waiver of full acceptance.
+
+The [Lean gate](.github/workflows/lean-gate.yml) is defined for changes to its
+formal sources. The agent instructions also refer to a Sedona Spine workflow
+and claim table that are absent at this revision. Their replacement or
+reconciliation is a separate governance task, not an inferred policy change.
 
 ## Governance & Evidence Posture
 
 All additions to this repository are governed by the strict Scope Freeze, Portfolio Classes (Normative, Reference, Experimental, Historical), and E0-E6 Evidence Posture outlined in `docs/GOVERNANCE.md` (as per ADR-0029).
 
 ## Repository Layout
+
+**Historical workspace record (not current qualification).** The following layout, ADR results, workspace member counts and build transcript preserve earlier Multiplicity material. For the current checkout, the root [Cargo manifest](Cargo.toml) declares `founder-os-sovereign-mcp` v0.2.0, and the [Lake file](lakefile.lean) declares the `foundations` project, ADR library and `adrTest` driver. These are source observations, not reproduced build or proof results. Read historical references and statements of passing checks below in that context.
 
 Toolchains: Rust `1.97.1` (`rust-toolchain.toml`), Lean 4 root project
 `leanprover/lean4:v4.34.0-rc2` (`lean-toolchain`), Lean 4 ADR scaffold
@@ -231,8 +241,9 @@ HEAD with the root toolchain (see the per-ADR gate run under
 `cargo check --workspace` is not green (see
 [Rust Workspace](#rust-workspace)).
 
-`cargo test -p crmf` and `lake test` remain the local acceptance paths when
-`just`/`prismpm` are unavailable; `just vv` is the full gate in CI contexts.
+The preceding Cargo and Lake commands are retained historical examples. They do
+not establish current acceptance; the declared full gate remains `just vv`.
+See [Verification Policy](#verification-policy) for the missing prerequisites.
 
 ## License
 
