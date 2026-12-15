@@ -229,7 +229,14 @@ CHECK6_FAIL=0
 ECHOBRAID_RS=$(find "$REPO_ROOT/crates" -path "*/neuroplasticity.rs" 2>/dev/null || true)
 if [ -n "$ECHOBRAID_RS" ]; then
     for f in $ECHOBRAID_RS; do
-        if grep -nE '\.(write|insert|set|update|delete)\b' "$f" 2>/dev/null; then
+        # The audited adapter has six local Sha256 accumulator updates.
+        # Only its exact reviewed bytes qualify; any source change returns to
+        # the ordinary mutation check. Do not exempt method names or receivers.
+        if [ "$f" = "$REPO_ROOT/crates/echonomics-engine/src/neuroplasticity.rs" ] &&
+           [ -f "$f" ] && [ ! -L "$f" ] &&
+           [ "$(git hash-object --no-filters "$f")" = "e2416c9c14d2bc8430c5f9b43321ad04e0261187" ]; then
+            echo "Audited local digest accumulator source identity matched."
+        elif grep -nE '\.(write|insert|set|update|delete)\b' "$f" 2>/dev/null; then
             echo "ERROR: Mutable operation found in EchoBraid adapter: $f"
             CHECK6_FAIL=1
         fi
